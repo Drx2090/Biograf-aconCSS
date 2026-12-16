@@ -1,0 +1,127 @@
+/*VARIABLES PARA LOS COLORES*/
+:root {
+    --primario: #A65D45; /*Color principal de la página*/
+    --secundario: #D99A75; /*Color que acompaña al principal*/
+    --fondo: #FFF1E3; /*Color de fondo*/
+    --texto: #45332C; /*Color general de las letras*/
+    --blanco: #FFFFFF; /*Color blanco para algunos elementos*/
+}
+
+/*SELECTOR UNIVERSAL*/
+* {
+    margin: 0; /*Quita los márgenes que vienen por defecto*/
+    padding: 0; /*Elimina los espacios internos predeterminados*/
+    box-sizing: border-box; /*Hace que el padding y los bordes no aumenten el tamaño del elemento*/
+}
+
+/*ESTILOS GENERALES*/
+body {
+    background-color: var(--fondo); /*Aplica el color elegido al fondo de la página*/
+    color: var(--texto); /*Establece el color que tendrán los textos*/
+    font-size: 1rem; /*(UR) rem: tamaño relativo a la fuente raíz*/
+    font-family: 'Nunito Sans', sans-serif; /*Establece la fuente principal de la página*/
+}
+
+/*INICIA ENCABEZADO*/
+header {
+    background-color: var(--primario);
+    color: var(--blanco);
+    text-align: center;
+    padding: 32px; /*(UA) px: establece una medida fija en píxeles*/
+    line-height: 1.8; /*(1) line-height: controla la separación entre las líneas de texto*/
+}
+
+header h1 {
+    font-size: 2rem; /*(UR) rem: tamaño relativo a la fuente raíz*/
+}
+
+header p {
+    font-size: 1rem;
+    max-width: 80%; /*(UR) %: establece el ancho máximo en relación con el contenedor*/
+    margin: 0 auto;
+}
+/*ACABA ENCABEZADO*/
+
+/*INICIA BARRA DE NAVEGACIÓN*/
+nav {
+    background-color: var(--secundario);
+    padding: 1rem;
+    text-align: center;
+    position: sticky; /*(2) position: permite mantener un elemento fijo o cambiar su posición*/
+    top: 50px; /*(3) top: establece la distancia desde la parte superior*/
+    z-index: 1; /*(4) z-index: controla qué elemento aparece delante de otro*/
+}
+
+nav a {
+    color: var(--blanco);
+    text-decoration: none;
+    margin: 0 1rem;
+    font-size: 1rem;
+    transition: color 0.3s ease; /*(5) transition: hace que los cambios visuales sean graduales*/
+}
+
+nav a:hover {
+    color: #45332C;
+}
+/*ACABA BARRA DE NAVEGACIÓN*/
+
+/*INICIA SECCIONES DE CONTENIDO*/
+section, aside, #curiosidades, #contacto, #parroquia {
+    background-color: var(--blanco);
+    color: var(--texto);
+    width: 90%; /*(UR) %: establece el ancho en relación con el contenedor*/
+    margin: 2rem auto;
+    padding: 24px; /*(UA) px: establece una medida fija en píxeles*/
+    border-radius: 12px;
+    box-shadow: 0 3px 10px #00000020;
+    line-height: 1.7;
+    position: relative; /*Permite modificar la posición del elemento sin sacarlo del flujo normal de la página*/
+    z-index: 2; /*Establece la prioridad del elemento cuando se superpone con otros*/
+}
+/*ACABA SECCIONES DE CONTENIDO*/
+
+/*INICIA DISEÑO DE IMÁGENES*/
+img {
+    max-width: 100%; /*(UR) %: limita el ancho según el espacio disponible*/
+    height: auto;
+    border-radius: 10px;
+    border: 3px solid #D99A75; /*(6) border: agrega un borde alrededor de la imagen*/
+    filter: brightness(1.15); /*(7) filter: permite aplicar efectos visuales a una imagen*/
+    transition: transform 0.3s ease, opacity 0.3s ease, filter 0.3s ease; /*Animaciones suaves al interactuar con las imágenes*/
+}
+
+img:hover {
+    transform: scale(1.03);
+    opacity: 0.9; /*(8) opacity: controla qué tan transparente se ve una imagen*/
+    filter: brightness(1.1);
+}
+/*ACABA DISEÑO DE IMÁGENES*/
+
+/*INICIA ELEMENTOS INTERACTIVOS*/
+a, summary {
+    cursor: pointer; /*(9) cursor: cambia la apariencia del cursor al pasar sobre un elemento*/
+}
+
+details {
+    margin: 1rem 0;
+    padding: 1rem;
+    background-color: #FFF1E3;
+    border-radius: 8px;
+}
+
+summary {
+    color: var(--primario);
+    font-weight: bold;
+}
+/*ACABA ELEMENTOS INTERACTIVOS*/
+
+/*INICIA CONTENIDO DEL MAPA*/
+#parroquia {
+    max-height: 300px;
+    overflow: auto; /*(10) overflow: permite desplazarse por el contenido cuando supera el espacio disponible*/
+}
+
+iframe {
+    max-width: 100%;
+}
+/*ACABA CONTENIDO DEL MAPA*/
